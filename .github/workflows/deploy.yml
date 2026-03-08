@@ -1,0 +1,26 @@
+name:DEPLOT NODEJS APPLICATION 
+
+on: 
+  push:
+    branches:
+      -main
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name:Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy via ssh 
+        uses:appleboy/ssh-action@v1.0.3
+        with:
+           host:${{secrets.MY_SECRET_VARAIBLE_NAME}}
+           username: root 
+           key: ${{secrets.MY_SSH_KEY}}
+           script: 
+           cd/root/node-js-app 
+           git pull  
+           docker compose up -d --build 
+
+
